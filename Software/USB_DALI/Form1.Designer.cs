@@ -1112,10 +1112,12 @@
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
             BackColor = SystemColors.Control;
-            ClientSize = new Size(684, 526);
+            ClientSize = new Size(1120, 740);
+            MinimumSize = new Size(940, 640);
+            Font = new Font("Segoe UI", 9.5F, FontStyle.Regular, GraphicsUnit.Point);
             Controls.Add(tabControl1);
             Controls.Add(label2);
             Controls.Add(richTextBox2);
@@ -1126,7 +1128,7 @@
             Margin = new Padding(4, 5, 4, 5);
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "  USB-DALI 0.43 - https://github.com/even-notodd/USB-DALI";
+            Text = "USB-DALI 0.51";
             Load += Form1_Load;
             groupBox6.ResumeLayout(false);
             groupBox10.ResumeLayout(false);

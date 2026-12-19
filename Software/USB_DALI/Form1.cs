@@ -32,6 +32,7 @@ namespace USB_DALI
         public Form1()
         {
             InitializeComponent();
+            BuildModernLayout();   // responsive layout + theme (Form1.Layout.cs)
         }
 
         public Boolean pause = false;
@@ -80,7 +81,7 @@ namespace USB_DALI
             timer2.Stop();
             timer3.Stop();
             timer4.Stop();
-            tabControl1.SelectedTab = tabPage3;
+            ShowPage(1);   // "DALI Commands" page
         }
 
         private void comboBox2_MouseClick(object sender, MouseEventArgs e)
@@ -469,7 +470,7 @@ namespace USB_DALI
                 var h = Convert.ToString(toslave[i], 16);
                 while (h.Length < 2) { h = "0" + h; }
                 h += ' ';
-                richTextBox1.SelectionColor = Color.Blue;
+                richTextBox1.SelectionColor = Theme.LogInfo;
                 richTextBox1.SelectedText = h;
             }
             richTextBox1.AppendText(Environment.NewLine);
@@ -508,7 +509,7 @@ namespace USB_DALI
                     serialPort1.Read(buffer, 0, bytes); //read bytes to array
                     if (parcel != 5)
                     {
-                        richTextBox1.SelectionColor = Color.Red;
+                        richTextBox1.SelectionColor = Theme.LogError;
                         richTextBox1.SelectedText = "Incorrect data";
                         richTextBox1.AppendText(Environment.NewLine);
                     }
@@ -524,7 +525,7 @@ namespace USB_DALI
                             var h = Convert.ToString(c, 16);
                             while (h.Length < 2) { h = "0" + h; }
                             h += ' ';
-                            richTextBox1.SelectionColor = Color.Green;
+                            richTextBox1.SelectionColor = Theme.LogOk;
                             richTextBox1.SelectedText = h;
                         }
                         richTextBox1.AppendText(Environment.NewLine);
@@ -538,7 +539,7 @@ namespace USB_DALI
                 if (buffer.Length > 7)
                 {
                     serialPort1.Read(buffer, 0, bytes); //read bytes to array
-                    richTextBox1.SelectionColor = Color.Red;
+                    richTextBox1.SelectionColor = Theme.LogError;
                     richTextBox1.SelectedText = "Incorrect data";
                     richTextBox1.AppendText(Environment.NewLine);
                 }
@@ -555,7 +556,7 @@ namespace USB_DALI
                             var h = Convert.ToString(c, 16);
                             while (h.Length < 2) { h = "0" + h; }
                             h += ' ';
-                            richTextBox1.SelectionColor = Color.Green;
+                            richTextBox1.SelectionColor = Theme.LogOk;
                             richTextBox1.SelectedText = h;
                         }
                         richTextBox1.AppendText(Environment.NewLine);
@@ -563,8 +564,8 @@ namespace USB_DALI
                     //asked about DALI line state
                     if (parcel == 4)
                     {
-                        if (buffer[4] == 0xFF) { label10.Text = "line is powered on"; label10.BackColor = System.Drawing.Color.Green; }
-                        else if (buffer[4] == 0x00) { label10.Text = "line is NOT powered"; label10.BackColor = System.Drawing.Color.Red; }
+                        if (buffer[4] == 0xFF) { label10.Text = "line is powered on"; label10.BackColor = Theme.Success; }
+                        else if (buffer[4] == 0x00) { label10.Text = "line is NOT powered"; label10.BackColor = Theme.Danger; }
                     }
                 }
             }
@@ -593,7 +594,7 @@ namespace USB_DALI
                 var h = Convert.ToString(toslave[i], 16);
                 while (h.Length < 2) { h = "0" + h; }
                 h += ' ';
-                richTextBox1.SelectionColor = Color.Blue;
+                richTextBox1.SelectionColor = Theme.LogInfo;
                 richTextBox1.SelectedText = h;
             }
             richTextBox1.AppendText(Environment.NewLine);
@@ -738,14 +739,14 @@ namespace USB_DALI
                         var h = Convert.ToString(toslave[i], 16);
                         while (h.Length < 2) { h = "0" + h; }
                         h += ' ';
-                        richTextBox1.SelectionColor = Color.Red;
+                        richTextBox1.SelectionColor = Theme.LogError;
                         richTextBox1.SelectedText = h;
                     }
                     richTextBox1.AppendText(Environment.NewLine);
 
                     var d = Convert.ToString(DALIbuf2, 2);
                     while (d.Length < 16) { d = "0" + d; }
-                    richTextBox2.SelectionColor = Color.Red;
+                    richTextBox2.SelectionColor = Theme.LogError;
                     richTextBox2.SelectedText = d;
                     richTextBox2.AppendText(Environment.NewLine);
                 }
@@ -774,14 +775,14 @@ namespace USB_DALI
                         var h = Convert.ToString(toslave[i], 16);
                         while (h.Length < 2) { h = "0" + h; }
                         h += ' ';
-                        richTextBox1.SelectionColor = Color.Red;
+                        richTextBox1.SelectionColor = Theme.LogError;
                         richTextBox1.SelectedText = h;
                     }
                     richTextBox1.AppendText(Environment.NewLine);
 
                     var d = Convert.ToString(DALIbuf2, 2);
                     while (d.Length < 16) { d = "0" + d; }
-                    richTextBox2.SelectionColor = Color.Red;
+                    richTextBox2.SelectionColor = Theme.LogError;
                     richTextBox2.SelectedText = d;
                     richTextBox2.AppendText(Environment.NewLine);
                 }
@@ -825,7 +826,7 @@ namespace USB_DALI
                     var h = Convert.ToString(toslave[i], 16);
                     while (h.Length < 2) { h = "0" + h; }
                     h += ' ';
-                    richTextBox1.SelectionColor = Color.Yellow;
+                    richTextBox1.SelectionColor = Theme.LogWarn;
                     richTextBox1.SelectedText = h;
                 }
                 richTextBox1.AppendText(Environment.NewLine);
@@ -866,14 +867,14 @@ namespace USB_DALI
                     var h = Convert.ToString(toslave[i], 16);
                     while (h.Length < 2) { h = "0" + h; }
                     h += ' ';
-                    richTextBox1.SelectionColor = Color.Red;
+                    richTextBox1.SelectionColor = Theme.LogError;
                     richTextBox1.SelectedText = h;
                 }
                 richTextBox1.AppendText(Environment.NewLine);
 
                 var d = Convert.ToString(DALIbuf1, 2);
                 while (d.Length < 16) { d = "0" + d; }
-                richTextBox2.SelectionColor = Color.Red;
+                richTextBox2.SelectionColor = Theme.LogError;
                 richTextBox2.SelectedText = d;
                 richTextBox2.AppendText(Environment.NewLine);
             }
@@ -924,14 +925,14 @@ namespace USB_DALI
                     var h = Convert.ToString(toslave[i], 16);
                     while (h.Length < 2) { h = "0" + h; }
                     h += ' ';
-                    richTextBox1.SelectionColor = Color.Red;
+                    richTextBox1.SelectionColor = Theme.LogError;
                     richTextBox1.SelectedText = h;
                 }
                 richTextBox1.AppendText(Environment.NewLine);
 
                 var d = Convert.ToString(DALIbuf1, 2);
                 while (d.Length < 16) { d = "0" + d; }
-                richTextBox2.SelectionColor = Color.Red;
+                richTextBox2.SelectionColor = Theme.LogError;
                 richTextBox2.SelectedText = d;
                 richTextBox2.AppendText(Environment.NewLine);
             }
@@ -986,14 +987,14 @@ namespace USB_DALI
                         var h = Convert.ToString(toslave[i], 16);
                         while (h.Length < 2) { h = "0" + h; }
                         h += ' ';
-                        richTextBox1.SelectionColor = Color.Red;
+                        richTextBox1.SelectionColor = Theme.LogError;
                         richTextBox1.SelectedText = h;
                     }
                     richTextBox1.AppendText(Environment.NewLine);
 
                     var d = Convert.ToString(DALIbuf3, 2);
                     while (d.Length < 16) { d = "0" + d; }
-                    richTextBox2.SelectionColor = Color.Red;
+                    richTextBox2.SelectionColor = Theme.LogError;
                     richTextBox2.SelectedText = d;
                     richTextBox2.AppendText(Environment.NewLine);
                 }
@@ -1022,17 +1023,17 @@ namespace USB_DALI
                         var h = Convert.ToString(toslave[i], 16);
                         while (h.Length < 2) { h = "0" + h; }
                         h += ' ';
-                        richTextBox1.SelectionColor = Color.Red;
+                        richTextBox1.SelectionColor = Theme.LogError;
                         richTextBox1.SelectedText = h;
                     }
                     richTextBox1.AppendText(Environment.NewLine);
 
                     var d = Convert.ToString(DALIbuf3, 2);
                     while (d.Length < 16) { d = "0" + d; }
-                    richTextBox2.SelectionColor = Color.Red;
+                    richTextBox2.SelectionColor = Theme.LogError;
                     richTextBox2.SelectedText = d;
                     richTextBox2.AppendText(Environment.NewLine);
-                    richTextBox2.SelectionColor = Color.Red;
+                    richTextBox2.SelectionColor = Theme.LogError;
                     richTextBox2.SelectedText = d;
                     richTextBox2.AppendText(Environment.NewLine);
                 }
@@ -1066,17 +1067,17 @@ namespace USB_DALI
                     var h = Convert.ToString(toslave[i], 16);
                     while (h.Length < 2) { h = "0" + h; }
                     h += ' ';
-                    richTextBox1.SelectionColor = Color.Red;
+                    richTextBox1.SelectionColor = Theme.LogError;
                     richTextBox1.SelectedText = h;
                 }
                 richTextBox1.AppendText(Environment.NewLine);
 
                 var d = Convert.ToString(0xA500, 2);
                 while (d.Length < 16) { d = "0" + d; }
-                richTextBox2.SelectionColor = Color.Red;
+                richTextBox2.SelectionColor = Theme.LogError;
                 richTextBox2.SelectedText = d;
                 richTextBox2.AppendText(Environment.NewLine);
-                richTextBox2.SelectionColor = Color.Red;
+                richTextBox2.SelectionColor = Theme.LogError;
                 richTextBox2.SelectedText = d;
                 richTextBox2.AppendText(Environment.NewLine);
             }
@@ -1109,17 +1110,17 @@ namespace USB_DALI
                     var h = Convert.ToString(toslave[i], 16);
                     while (h.Length < 2) { h = "0" + h; }
                     h += ' ';
-                    richTextBox1.SelectionColor = Color.Red;
+                    richTextBox1.SelectionColor = Theme.LogError;
                     richTextBox1.SelectedText = h;
                 }
                 richTextBox1.AppendText(Environment.NewLine);
 
                 var d = Convert.ToString(0xA700, 2);
                 while (d.Length < 16) { d = "0" + d; }
-                richTextBox2.SelectionColor = Color.Red;
+                richTextBox2.SelectionColor = Theme.LogError;
                 richTextBox2.SelectedText = d;
                 richTextBox2.AppendText(Environment.NewLine);
-                richTextBox2.SelectionColor = Color.Red;
+                richTextBox2.SelectionColor = Theme.LogError;
                 richTextBox2.SelectedText = d;
                 richTextBox2.AppendText(Environment.NewLine);
             }
@@ -1158,14 +1159,14 @@ namespace USB_DALI
                     var h = Convert.ToString(toslave[i], 16);
                     while (h.Length < 2) { h = "0" + h; }
                     h += ' ';
-                    richTextBox1.SelectionColor = Color.Red;
+                    richTextBox1.SelectionColor = Theme.LogError;
                     richTextBox1.SelectedText = h;
                 }
                 richTextBox1.AppendText(Environment.NewLine);
 
                 var d = Convert.ToString(0xA100, 2);
                 while (d.Length < 16) { d = "0" + d; }
-                richTextBox2.SelectionColor = Color.Red;
+                richTextBox2.SelectionColor = Theme.LogError;
                 richTextBox2.SelectedText = d;
                 richTextBox2.AppendText(Environment.NewLine);
             }
@@ -1198,14 +1199,14 @@ namespace USB_DALI
                     var h = Convert.ToString(toslave[i], 16);
                     while (h.Length < 2) { h = "0" + h; }
                     h += ' ';
-                    richTextBox1.SelectionColor = Color.Red;
+                    richTextBox1.SelectionColor = Theme.LogError;
                     richTextBox1.SelectedText = h;
                 }
                 richTextBox1.AppendText(Environment.NewLine);
 
                 var d = Convert.ToString(0xA900, 2);
                 while (d.Length < 16) { d = "0" + d; }
-                richTextBox2.SelectionColor = Color.Red;
+                richTextBox2.SelectionColor = Theme.LogError;
                 richTextBox2.SelectedText = d;
                 richTextBox2.AppendText(Environment.NewLine);
             }
@@ -1238,7 +1239,7 @@ namespace USB_DALI
                     var h = Convert.ToString(toslave[i], 16);
                     while (h.Length < 2) { h = "0" + h; }
                     h += ' ';
-                    richTextBox1.SelectionColor = Color.Yellow;
+                    richTextBox1.SelectionColor = Theme.LogWarn;
                     richTextBox1.SelectedText = h;
                 }
                 richTextBox1.AppendText(Environment.NewLine);
@@ -1274,13 +1275,13 @@ namespace USB_DALI
                         var h = Convert.ToString(toslave[i], 16);
                         while (h.Length < 2) { h = "0" + h; }
                         h += ' ';
-                        richTextBox1.SelectionColor = Color.Red;
+                        richTextBox1.SelectionColor = Theme.LogError;
                         richTextBox1.SelectedText = h;
                     }
                     richTextBox1.AppendText(Environment.NewLine);
                     UInt16 some = Convert.ToUInt16((toslave[4] * 256) + toslave[5]); var d = Convert.ToString(some, 2);
                     while (d.Length < 16) { d = "0" + d; }
-                    richTextBox2.SelectionColor = Color.Red;
+                    richTextBox2.SelectionColor = Theme.LogError;
                     richTextBox2.SelectedText = d;
                     richTextBox2.AppendText(Environment.NewLine);
                 }
@@ -1309,13 +1310,13 @@ namespace USB_DALI
                         var h = Convert.ToString(toslave[i], 16);
                         while (h.Length < 2) { h = "0" + h; }
                         h += ' ';
-                        richTextBox1.SelectionColor = Color.Red;
+                        richTextBox1.SelectionColor = Theme.LogError;
                         richTextBox1.SelectedText = h;
                     }
                     richTextBox1.AppendText(Environment.NewLine);
                     UInt16 some = Convert.ToUInt16((toslave[4] * 256) + toslave[5]); var d = Convert.ToString(some, 2);
                     while (d.Length < 16) { d = "0" + d; }
-                    richTextBox2.SelectionColor = Color.Red;
+                    richTextBox2.SelectionColor = Theme.LogError;
                     richTextBox2.SelectedText = d;
                     richTextBox2.AppendText(Environment.NewLine);
                 }
@@ -1344,13 +1345,13 @@ namespace USB_DALI
                         var h = Convert.ToString(toslave[i], 16);
                         while (h.Length < 2) { h = "0" + h; }
                         h += ' ';
-                        richTextBox1.SelectionColor = Color.Red;
+                        richTextBox1.SelectionColor = Theme.LogError;
                         richTextBox1.SelectedText = h;
                     }
                     richTextBox1.AppendText(Environment.NewLine);
                     UInt16 some = Convert.ToUInt16((toslave[4] * 256) + toslave[5]); var d = Convert.ToString(some, 2);
                     while (d.Length < 16) { d = "0" + d; }
-                    richTextBox2.SelectionColor = Color.Red;
+                    richTextBox2.SelectionColor = Theme.LogError;
                     richTextBox2.SelectedText = d;
                     richTextBox2.AppendText(Environment.NewLine);
 
@@ -1387,14 +1388,14 @@ namespace USB_DALI
                     var h = Convert.ToString(toslave[i], 16);
                     while (h.Length < 2) { h = "0" + h; }
                     h += ' ';
-                    richTextBox1.SelectionColor = Color.Red;
+                    richTextBox1.SelectionColor = Theme.LogError;
                     richTextBox1.SelectedText = h;
                 }
                 richTextBox1.AppendText(Environment.NewLine);
 
                 var d = Convert.ToString(0xB3FF, 2);
                 while (d.Length < 16) { d = "0" + d; }
-                richTextBox2.SelectionColor = Color.Red;
+                richTextBox2.SelectionColor = Theme.LogError;
                 richTextBox2.SelectedText = d;
                 richTextBox2.AppendText(Environment.NewLine);
             }
@@ -1427,14 +1428,14 @@ namespace USB_DALI
                     var h = Convert.ToString(toslave[i], 16);
                     while (h.Length < 2) { h = "0" + h; }
                     h += ' ';
-                    richTextBox1.SelectionColor = Color.Red;
+                    richTextBox1.SelectionColor = Theme.LogError;
                     richTextBox1.SelectedText = h;
                 }
                 richTextBox1.AppendText(Environment.NewLine);
 
                 var d = Convert.ToString(0xB5FF, 2);
                 while (d.Length < 16) { d = "0" + d; }
-                richTextBox2.SelectionColor = Color.Red;
+                richTextBox2.SelectionColor = Theme.LogError;
                 richTextBox2.SelectedText = d;
                 richTextBox2.AppendText(Environment.NewLine);
             }
@@ -1467,14 +1468,14 @@ namespace USB_DALI
                     var h = Convert.ToString(toslave[i], 16);
                     while (h.Length < 2) { h = "0" + h; }
                     h += ' ';
-                    richTextBox1.SelectionColor = Color.Red;
+                    richTextBox1.SelectionColor = Theme.LogError;
                     richTextBox1.SelectedText = h;
                 }
                 richTextBox1.AppendText(Environment.NewLine);
 
                 var d = Convert.ToString(0xA900, 2);
                 while (d.Length < 16) { d = "0" + d; }
-                richTextBox2.SelectionColor = Color.Red;
+                richTextBox2.SelectionColor = Theme.LogError;
                 richTextBox2.SelectedText = d;
                 richTextBox2.AppendText(Environment.NewLine);
             }
@@ -1507,14 +1508,14 @@ namespace USB_DALI
                     var h = Convert.ToString(toslave[i], 16);
                     while (h.Length < 2) { h = "0" + h; }
                     h += ' ';
-                    richTextBox1.SelectionColor = Color.Red;
+                    richTextBox1.SelectionColor = Theme.LogError;
                     richTextBox1.SelectedText = h;
                 }
                 richTextBox1.AppendText(Environment.NewLine);
 
                 var d = Convert.ToString(0xA900, 2);
                 while (d.Length < 16) { d = "0" + d; }
-                richTextBox2.SelectionColor = Color.Red;
+                richTextBox2.SelectionColor = Theme.LogError;
                 richTextBox2.SelectedText = d;
                 richTextBox2.AppendText(Environment.NewLine);
             }
@@ -1547,14 +1548,14 @@ namespace USB_DALI
                     var h = Convert.ToString(toslave[i], 16);
                     while (h.Length < 2) { h = "0" + h; }
                     h += ' ';
-                    richTextBox1.SelectionColor = Color.Red;
+                    richTextBox1.SelectionColor = Theme.LogError;
                     richTextBox1.SelectedText = h;
                 }
                 richTextBox1.AppendText(Environment.NewLine);
 
                 var d = Convert.ToString(0xAB00, 2);
                 while (d.Length < 16) { d = "0" + d; }
-                richTextBox2.SelectionColor = Color.Red;
+                richTextBox2.SelectionColor = Theme.LogError;
                 richTextBox2.SelectedText = d;
                 richTextBox2.AppendText(Environment.NewLine);
             }
@@ -1590,13 +1591,13 @@ namespace USB_DALI
                     var h = Convert.ToString(toslave[i], 16);
                     while (h.Length < 2) { h = "0" + h; }
                     h += ' ';
-                    richTextBox1.SelectionColor = Color.Red;
+                    richTextBox1.SelectionColor = Theme.LogError;
                     richTextBox1.SelectedText = h;
                 }
                 richTextBox1.AppendText(Environment.NewLine);
                 UInt16 some = Convert.ToUInt16((toslave[4] * 256) + toslave[5]); var d = Convert.ToString(some, 2);
                 while (d.Length < 16) { d = "0" + d; }
-                richTextBox2.SelectionColor = Color.Red;
+                richTextBox2.SelectionColor = Theme.LogError;
                 richTextBox2.SelectedText = d;
                 richTextBox2.AppendText(Environment.NewLine);
             }
@@ -1640,7 +1641,7 @@ namespace USB_DALI
                             }
                             catch { timer3.Stop(); MessageBox.Show("Port problem!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); }
                         }
-                        richTextBox2.SelectionColor = Color.Red;
+                        richTextBox2.SelectionColor = Theme.LogError;
                         richTextBox2.SelectedText = "Reseting...";
                         richTextBox2.AppendText(Environment.NewLine);
                         small_step++;
@@ -1671,7 +1672,7 @@ namespace USB_DALI
                             }
                             catch { timer3.Stop(); MessageBox.Show("Port problem!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); }
                         }
-                        richTextBox2.SelectionColor = Color.Red;
+                        richTextBox2.SelectionColor = Theme.LogError;
                         richTextBox2.SelectedText = "Initializing...";
                         richTextBox2.AppendText(Environment.NewLine);
                         small_step++;
@@ -1702,10 +1703,10 @@ namespace USB_DALI
                             }
                             catch { timer3.Stop(); MessageBox.Show("Port problem!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); }
                         }
-                        richTextBox2.SelectionColor = Color.Red;
+                        richTextBox2.SelectionColor = Theme.LogError;
                         richTextBox2.SelectedText = "Randomizing...";
                         richTextBox2.AppendText(Environment.NewLine);
-                        richTextBox2.SelectionColor = Color.Red;
+                        richTextBox2.SelectionColor = Theme.LogError;
                         richTextBox2.SelectedText = "Search...";
                         richTextBox2.AppendText(Environment.NewLine);
                         small_step = 0; big_step++;
@@ -1865,7 +1866,7 @@ namespace USB_DALI
                     else if (probe == 0x00FFFFFF && daliread == 0x00)
                     {
                         timer3.Stop();
-                        richTextBox2.SelectionColor = Color.Red;
+                        richTextBox2.SelectionColor = Theme.LogError;
                         richTextBox2.SelectedText = "No devices found!";
                         richTextBox2.AppendText(Environment.NewLine);
                     }
@@ -2171,7 +2172,7 @@ namespace USB_DALI
                 timer3.Stop();
                 button18.Enabled = true;
                 button20.Enabled = true;
-                groupBox8.Enabled = true;
+                numericUpDown2.Enabled = true;
             }
         }
 
@@ -2181,7 +2182,7 @@ namespace USB_DALI
             button4.Enabled = true;
             button18.Enabled = false;
             button20.Enabled = false;
-            groupBox8.Enabled = false;
+            numericUpDown2.Enabled = false;
             if (serialPort1.IsOpen)
             {
                 answerlength = 8; parcel = 5;
@@ -2202,7 +2203,7 @@ namespace USB_DALI
                     }
                     catch { MessageBox.Show("Port problem!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); }
                 }
-                richTextBox2.SelectionColor = Color.Red;
+                richTextBox2.SelectionColor = Theme.LogError;
                 richTextBox2.SelectedText = "Search terminated!";
                 richTextBox2.AppendText(Environment.NewLine);
             }
@@ -2213,7 +2214,7 @@ namespace USB_DALI
             tim4cnt = 0;
             timer4.Start();
             button18.Enabled = false;
-            groupBox8.Enabled = false;
+            numericUpDown2.Enabled = false;
         }
 
         private void groupBox6_Enter(object sender, EventArgs e)
@@ -2248,7 +2249,7 @@ namespace USB_DALI
                         }
                         catch { timer4.Stop(); MessageBox.Show("Port problem!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); }
                     }
-                    richTextBox2.SelectionColor = Color.Red;
+                    richTextBox2.SelectionColor = Theme.LogError;
                     richTextBox2.SelectedText = "Setting address...";
                     richTextBox2.AppendText(Environment.NewLine);
                     tim4cnt++;
@@ -2278,7 +2279,7 @@ namespace USB_DALI
                         }
                         catch { timer4.Stop(); MessageBox.Show("Port problem!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error); }
                     }
-                    richTextBox2.SelectionColor = Color.Red;
+                    richTextBox2.SelectionColor = Theme.LogError;
                     richTextBox2.SelectedText = "Withdrawing device...";
                     richTextBox2.AppendText(Environment.NewLine);
                     timer4.Stop();
